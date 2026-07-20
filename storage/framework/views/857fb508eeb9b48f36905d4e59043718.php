@@ -1,4 +1,4 @@
-<?php $__env->startSection('title', 'Dashboard - Task Management'); ?>
+<?php $__env->startSection('title', 'Dashboard - TaskKo'); ?>
 
 <?php $__env->startSection('content'); ?>
 <div class="fade-in">

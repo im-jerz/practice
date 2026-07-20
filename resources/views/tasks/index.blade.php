@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard - Task Management')
+@section('title', 'Dashboard - TaskKo')
 
 @section('content')
 <div class="fade-in">
