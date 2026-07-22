@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('title', 'Create Account - TaskKo'); ?>
 
 <?php $__env->startSection('content'); ?>

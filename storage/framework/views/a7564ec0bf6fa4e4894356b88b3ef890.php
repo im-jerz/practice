@@ -183,7 +183,7 @@
         }
 
         .logo-mini img {
-            transform: rotate(-3deg);
+            display: none;
         }
 
         .logo-mini-text {
