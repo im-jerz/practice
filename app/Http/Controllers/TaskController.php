@@ -44,7 +44,7 @@ class TaskController extends Controller
         $validated['user_id'] = Auth::id();
         Task::create($validated);
 
-        return redirect()->route('tasks.index')->with('success', 'Task created successfully!');
+        return redirect()->route('dashboard')->with('success', 'Task created successfully!');
     }
 
     public function show(Task $task)
@@ -81,7 +81,7 @@ class TaskController extends Controller
 
         $task->update($validated);
 
-        return redirect()->route('tasks.index')->with('success', 'Task updated successfully!');
+        return redirect()->route('dashboard')->with('success', 'Task updated successfully!');
     }
 
     public function destroy(Task $task)
@@ -92,7 +92,7 @@ class TaskController extends Controller
 
         $task->delete();
 
-        return redirect()->route('tasks.index')->with('success', 'Task deleted successfully!');
+        return redirect()->route('dashboard')->with('success', 'Task deleted successfully!');
     }
 
     public function toggleStatus(Task $task)

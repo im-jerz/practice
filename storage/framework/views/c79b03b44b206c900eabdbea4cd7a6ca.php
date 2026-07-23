@@ -95,27 +95,6 @@
             animation: shake 0.3s ease;
         }
 
-        /* Profile dropdown - FIXED z-index */
-        .profile-dropdown {
-            position: relative;
-        }
-
-        .profile-dropdown .dropdown-menu {
-            position: absolute;
-            right: 0;
-            top: calc(100% + 8px);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px) scale(0.96);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .profile-dropdown.active .dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
         /* Modal overlay - HIGHEST z-index */
         .modal-overlay {
             opacity: 0;
@@ -202,69 +181,89 @@
 </head>
 <body class="font-nunito">
     <?php if(auth()->guard()->check()): ?>
-    <?php if(!Auth::user()->hasVerifiedEmail()): ?>
-    <div class="bg-[#FEF6E9] border-b border-[#F5DEB3] relative z-[60]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-            <span class="text-sm text-[#B8860B] flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                </svg>
-                Your email is not verified yet. Please verify to secure your account.
-            </span>
-            <a href="<?php echo e(route('verify.dashboard')); ?>" class="text-sm font-semibold text-terracotta hover:text-terracotta-dark underline underline-offset-2 transition">Verify Email</a>
-        </div>
-    </div>
-    <?php endif; ?>
-
-    <nav class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-warm-border relative z-[70]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="<?php echo e(route('tasks.index')); ?>" class="flex items-center space-x-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-[#FDF2EC] flex items-center justify-center float-animation overflow-hidden border border-[#F0E6DD]">
-                        <img src="<?php echo e(asset('images/logo.png')); ?>" alt="TaskKo" class="w-7 h-7 object-contain">
-                    </div>
-                    <span class="text-xl font-black text-charcoal tracking-tight">TaskKo</span>
-                </a>
-                <div class="flex items-center space-x-3">
-                    <?php if(isset($hasTasks) && $hasTasks): ?>
-                        <a href="<?php echo e(route('tasks.create')); ?>" class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracotta-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                            New Task
-                        </a>
-                    <?php endif; ?>
-                    <div class="flex items-center gap-2 pl-3 <?php if(isset($hasTasks) && $hasTasks): ?> border-l border-warm-border <?php endif; ?>">
-                        <!-- Profile Dropdown -->
-                        <div class="profile-dropdown" id="profileDropdown">
-                            <button type="button" onclick="toggleProfileDropdown()" class="flex items-center gap-2 bg-[#FDF2EC] hover:bg-[#FBE5D8] px-3 py-2 rounded-xl transition cursor-pointer select-none">
-                                <div class="w-8 h-8 rounded-full bg-terracotta flex items-center justify-center text-white text-sm font-black">
-                                    <?php echo e(strtoupper(substr(Auth::user()->username, 0, 1))); ?>
-
-                                </div>
-                                <span class="text-sm font-bold text-terracotta"><?php echo e(Auth::user()->username); ?></span>
-                                <svg id="dropdownChevron" class="w-4 h-4 text-terracotta transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                </svg>
-                            </button>
-                            <div class="dropdown-menu w-48 bg-white rounded-xl shadow-lg border border-warm-border py-2 z-[80]">
-                                <div class="px-4 py-2 border-b border-warm-border mb-1">
-                                    <p class="text-xs text-warm-gray font-semibold">Signed in as</p>
-                                    <p class="text-sm font-bold text-charcoal truncate"><?php echo e(Auth::user()->username); ?></p>
-                                </div>
-                                <button type="button" onclick="showLogoutConfirm()" class="w-full text-left px-4 py-2.5 text-sm font-bold text-red-500 hover:bg-red-50 transition flex items-center gap-2">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                                    </svg>
-                                    Log Out
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+    <aside class="fixed left-0 top-0 h-full w-64 bg-warm-white/95 backdrop-blur-sm border-r border-warm-border z-[70] flex flex-col">
+        <div class="p-4 border-b border-warm-border">
+            <a href="<?php echo e(route('dashboard')); ?>" class="flex items-center space-x-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-[#FDF2EC] flex items-center justify-center float-animation overflow-hidden border border-[#F0E6DD]">
+                    <img src="<?php echo e(asset('images/logo.png')); ?>" alt="TaskKo" class="w-7 h-7 object-contain">
                 </div>
+                <span class="text-xl font-black text-charcoal tracking-tight">TaskKo</span>
+            </a>
+        </div>
+
+        <div class="px-3 pt-4">
+            <a href="<?php echo e(route('tasks.create')); ?>" class="flex items-center justify-center gap-2 w-full bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                New Task
+            </a>
+        </div>
+
+        <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+            <a href="<?php echo e(route('dashboard')); ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 <?php echo e(request()->routeIs('dashboard') ? 'bg-terracotta text-white shadow-sm' : 'text-warm-gray hover:bg-[#FDF2EC] hover:text-terracotta'); ?>">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                </svg>
+                Dashboard
+            </a>
+            <a href="<?php echo e(route('tasks.index')); ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 <?php echo e(request()->routeIs('tasks.*') ? 'bg-terracotta text-white shadow-sm' : 'text-warm-gray hover:bg-[#FDF2EC] hover:text-terracotta'); ?>">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+                Tasks
+            </a>
+            <a href="<?php echo e(route('calendar')); ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 <?php echo e(request()->routeIs('calendar') ? 'bg-terracotta text-white shadow-sm' : 'text-warm-gray hover:bg-[#FDF2EC] hover:text-terracotta'); ?>">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                Calendar
+            </a>
+            <a href="<?php echo e(route('collab')); ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 <?php echo e(request()->routeIs('collab') ? 'bg-terracotta text-white shadow-sm' : 'text-warm-gray hover:bg-[#FDF2EC] hover:text-terracotta'); ?>">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                Collab
+            </a>
+
+            <div class="pt-4 pb-2">
+                <div class="border-t border-warm-border"></div>
+            </div>
+
+            <a href="<?php echo e(route('settings')); ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 <?php echo e(request()->routeIs('settings') ? 'bg-terracotta text-white shadow-sm' : 'text-warm-gray hover:bg-[#FDF2EC] hover:text-terracotta'); ?>">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Settings
+            </a>
+            <a href="<?php echo e(route('profile')); ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 <?php echo e(request()->routeIs('profile') ? 'bg-terracotta text-white shadow-sm' : 'text-warm-gray hover:bg-[#FDF2EC] hover:text-terracotta'); ?>">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                Profile
+            </a>
+        </nav>
+
+        <div class="p-3 border-t border-warm-border">
+            <div class="flex items-center gap-3 bg-[#FDF2EC] rounded-xl px-3 py-2.5">
+                <div class="w-9 h-9 rounded-full bg-terracotta flex items-center justify-center text-white text-sm font-black flex-shrink-0">
+                    <?php echo e(strtoupper(substr(Auth::user()->username, 0, 1))); ?>
+
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-charcoal truncate"><?php echo e(Auth::user()->username); ?></p>
+                    <p class="text-xs text-warm-gray font-semibold truncate"><?php echo e(Auth::user()->email); ?></p>
+                </div>
+                <button type="button" onclick="showLogoutConfirm()" class="p-2 rounded-lg text-warm-gray hover:text-red-500 hover:bg-red-50 transition" title="Log Out">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                </button>
             </div>
         </div>
-    </nav>
+    </aside>
+
     <?php endif; ?>
 
     <!-- Logout Confirmation Modal -->
@@ -348,7 +347,21 @@
         <div class="spin-slow star-shape" style="width: 6px; height: 6px; background: #c45a3f; opacity: 0.7; animation-duration: 13s;"></div>
     </div>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+    <main class="ml-64 px-4 sm:px-6 lg:px-8 py-8 relative z-10" id="mainContent">
+        <?php if(auth()->guard()->check()): ?>
+        <?php if(!Auth::user()->hasVerifiedEmail()): ?>
+        <div class="mb-6 p-4 bg-[#FEF6E9] border border-[#F5DEB3] text-[#B8860B] rounded-xl fade-in flex items-center justify-between">
+            <span class="text-sm font-bold flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                Your email is not verified yet. Please verify to secure your account.
+            </span>
+            <a href="<?php echo e(route('verify.dashboard')); ?>" class="text-sm font-semibold text-terracotta hover:text-terracotta-dark underline underline-offset-2 transition">Verify Email</a>
+        </div>
+        <?php endif; ?>
+        <?php endif; ?>
+
         <?php if(session('success')): ?>
             <div class="mb-6 p-4 bg-[#EDF7ED] border border-[#C8E6C9] text-[#2E7D32] rounded-xl fade-in flex items-center gap-2">
                 <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -380,24 +393,6 @@
     </main>
 
     <script>
-        // Profile Dropdown
-        function toggleProfileDropdown() {
-            const dropdown = document.getElementById('profileDropdown');
-            const chevron = document.getElementById('dropdownChevron');
-            dropdown.classList.toggle('active');
-            chevron.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
-        }
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function(e) {
-            const dropdown = document.getElementById('profileDropdown');
-            const chevron = document.getElementById('dropdownChevron');
-            if (!dropdown.contains(e.target)) {
-                dropdown.classList.remove('active');
-                chevron.style.transform = 'rotate(0deg)';
-            }
-        });
-
         // Logout Modal
         function showLogoutConfirm() {
             document.getElementById('logoutModal').classList.add('active');

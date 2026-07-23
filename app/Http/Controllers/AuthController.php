@@ -21,14 +21,12 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|alpha_dash|unique:users,username',
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
         $user = User::create([
-            'name' => $validated['name'],
             'username' => $validated['username'],
             'email' => $validated['email'],
             'password' => $validated['password'],
@@ -66,7 +64,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->intended(route('tasks.index'));
+        return redirect()->intended(route('dashboard'));
     }
 
     public function logout(Request $request)
@@ -81,7 +79,7 @@ class AuthController extends Controller
     public function showVerify()
     {
         if (Auth::check() && Auth::user()->email_verified_at) {
-            return redirect()->route('tasks.index');
+            return redirect()->route('dashboard');
         }
 
         if (!Auth::check()) {
@@ -98,7 +96,7 @@ class AuthController extends Controller
         }
 
         if (Auth::user()->email_verified_at) {
-            return redirect()->route('tasks.index')->with('success', 'Your email is already verified!');
+            return redirect()->route('dashboard')->with('success', 'Your email is already verified!');
         }
 
         $this->sendVerificationCode(Auth::user());
@@ -119,7 +117,7 @@ class AuthController extends Controller
         }
 
         if ($user->email_verified_at) {
-            return redirect()->route('tasks.index');
+            return redirect()->route('dashboard');
         }
 
         $verificationCode = EmailVerificationCode::where('user_id', $user->id)
@@ -151,7 +149,7 @@ class AuthController extends Controller
         }
 
         if ($user->email_verified_at) {
-            return redirect()->route('tasks.index');
+            return redirect()->route('dashboard');
         }
 
         $this->sendVerificationCode($user);

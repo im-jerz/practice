@@ -1,15 +1,12 @@
-
-
-<?php $__env->startSection('title', 'Dashboard - TaskKo'); ?>
+<?php $__env->startSection('title', 'Tasks - TaskKo'); ?>
 
 <?php $__env->startSection('content'); ?>
 <div class="fade-in">
-    
     <div class="mb-8">
         <h1 class="text-3xl font-black text-charcoal">
-            Dashboard <span class="text-terracotta">.</span>
+            Tasks <span class="text-terracotta">.</span>
         </h1>
-        <p class="text-warm-gray mt-1 font-semibold">Your tasks, your way — let's make it fun!</p>
+        <p class="text-warm-gray mt-1 font-semibold">Organize, prioritize, and crush them with a smile!</p>
     </div>
 
     
@@ -330,9 +327,4 @@
     });
 </script>
 <?php $__env->stopSection(); ?>
-
-
-<?php
-    $hasTasks = $tasks->count() > 0;
-?>
 <?php echo $__env->make('layouts.app', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /var/www/resources/views/tasks/index.blade.php ENDPATH**/ ?>
