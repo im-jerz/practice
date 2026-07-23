@@ -227,19 +227,19 @@
         .auth-form {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 12px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .form-label {
@@ -248,6 +248,14 @@
             color: var(--charcoal);
             text-transform: uppercase;
             letter-spacing: 0.08em;
+        }
+
+        .label-optional {
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--warm-gray);
+            font-size: 11px;
         }
 
         .input-wrapper {
@@ -319,31 +327,6 @@
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-3px); }
             75% { transform: translateX(3px); }
-        }
-
-        .form-section-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 6px 0 2px;
-        }
-
-        .form-section-label::before,
-        .form-section-label::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: var(--light-gray);
-            border-radius: 1px;
-        }
-
-        .form-section-label span {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--sage-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            white-space: nowrap;
         }
 
         .btn-primary {

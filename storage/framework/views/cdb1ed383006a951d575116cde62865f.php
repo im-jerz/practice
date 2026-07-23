@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Create Task'); ?>
 
 <?php $__env->startSection('content'); ?>

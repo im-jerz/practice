@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Create Account - TaskKo'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -41,16 +39,15 @@
             <form method="POST" action="<?php echo e(route('register')); ?>" class="auth-form">
                 <?php echo csrf_field(); ?>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="name" class="form-label">Full Name</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                            <input type="text" name="name" id="name" value="<?php echo e(old('name')); ?>"
-                                class="form-input <?php $__errorArgs = ['name'];
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/>
+                        </svg>
+                        <input type="text" name="username" id="username" value="<?php echo e(old('username')); ?>"
+                            class="form-input <?php $__errorArgs = ['username'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
@@ -58,51 +55,19 @@ $message = $__bag->first($__errorArgs[0]); ?> input-error <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>"
-                                placeholder="Juan Dela Cruz"
-                                required autofocus>
-                        </div>
-                        <?php $__errorArgs = ['name'];
+                            placeholder="juantheawesome"
+                            required autofocus>
+                    </div>
+                    <?php $__errorArgs = ['username'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?>
-                            <p class="form-error"><?php echo e($message); ?></p>
-                        <?php unset($message);
+                        <p class="form-error"><?php echo e($message); ?></p>
+                    <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="username" class="form-label">Username</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="4"/>
-                                <path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/>
-                            </svg>
-                            <input type="text" name="username" id="username" value="<?php echo e(old('username')); ?>"
-                                class="form-input <?php $__errorArgs = ['username'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> input-error <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>"
-                                placeholder="juantheawesome"
-                                required>
-                        </div>
-                        <?php $__errorArgs = ['username'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?>
-                            <p class="form-error"><?php echo e($message); ?></p>
-                        <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                    </div>
                 </div>
 
                 <div class="form-group">
@@ -136,18 +101,15 @@ endif;
 unset($__errorArgs, $__bag); ?>
                 </div>
 
-                <div class="form-section-label"><span>Lock it down</span></div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="password" class="form-label">Password</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
-                            <input type="password" name="password" id="password"
-                                class="form-input has-toggle <?php $__errorArgs = ['password'];
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" name="password" id="password"
+                            class="form-input has-toggle <?php $__errorArgs = ['password'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
@@ -155,64 +117,63 @@ $message = $__bag->first($__errorArgs[0]); ?> input-error <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>"
-                                placeholder="8+ characters"
-                                required>
-                            <button type="button" class="password-toggle" tabindex="-1" aria-label="Toggle password visibility">
-                                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                    <path d="M12 5V3" stroke-width="1.5" opacity="0.5"/>
-                                    <path d="M18.5 6.5l1-1.5" stroke-width="1.5" opacity="0.5"/>
-                                    <path d="M5.5 6.5l-1-1.5" stroke-width="1.5" opacity="0.5"/>
-                                </svg>
-                                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
-                                    <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
-                                    <path d="M14.12 14.12a3 3 0 11-4.24-4.24"/>
-                                    <line x1="1" y1="1" x2="23" y2="23"/>
-                                    <path d="M9.5 7.5l1 1" stroke-width="1.5" opacity="0.5"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <?php $__errorArgs = ['password'];
+                            placeholder="8+ characters"
+                            required>
+                        <button type="button" class="password-toggle" tabindex="-1" aria-label="Toggle password visibility">
+                            <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 5V3" stroke-width="1.5" opacity="0.5"/>
+                                <path d="M18.5 6.5l1-1.5" stroke-width="1.5" opacity="0.5"/>
+                                <path d="M5.5 6.5l-1-1.5" stroke-width="1.5" opacity="0.5"/>
+                            </svg>
+                            <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                                <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                                <path d="M14.12 14.12a3 3 0 11-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                                <path d="M9.5 7.5l1 1" stroke-width="1.5" opacity="0.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <?php $__errorArgs = ['password'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?>
-                            <p class="form-error"><?php echo e($message); ?></p>
-                        <?php unset($message);
+                        <p class="form-error"><?php echo e($message); ?></p>
+                    <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-                    </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="password_confirmation" class="form-label">Confirm</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <div class="form-group">
+                    <label for="password_confirmation" class="form-label">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <input type="password" name="password_confirmation" id="password_confirmation"
+                            class="form-input has-toggle"
+                            placeholder="Type it again"
+                            required>
+                        <button type="button" class="password-toggle" tabindex="-1" aria-label="Toggle password visibility">
+                            <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 5V3" stroke-width="1.5" opacity="0.5"/>
+                                <path d="M18.5 6.5l1-1.5" stroke-width="1.5" opacity="0.5"/>
+                                <path d="M5.5 6.5l-1-1.5" stroke-width="1.5" opacity="0.5"/>
                             </svg>
-                            <input type="password" name="password_confirmation" id="password_confirmation"
-                                class="form-input has-toggle"
-                                placeholder="Type it again"
-                                required>
-                            <button type="button" class="password-toggle" tabindex="-1" aria-label="Toggle password visibility">
-                                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                    <path d="M12 5V3" stroke-width="1.5" opacity="0.5"/>
-                                    <path d="M18.5 6.5l1-1.5" stroke-width="1.5" opacity="0.5"/>
-                                    <path d="M5.5 6.5l-1-1.5" stroke-width="1.5" opacity="0.5"/>
-                                </svg>
-                                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
-                                    <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
-                                    <path d="M14.12 14.12a3 3 0 11-4.24-4.24"/>
-                                    <line x1="1" y1="1" x2="23" y2="23"/>
-                                    <path d="M9.5 7.5l1 1" stroke-width="1.5" opacity="0.5"/>
-                                </svg>
-                            </button>
-                        </div>
+                            <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                                <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                                <path d="M14.12 14.12a3 3 0 11-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                                <path d="M9.5 7.5l1 1" stroke-width="1.5" opacity="0.5"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
 

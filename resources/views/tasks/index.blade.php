@@ -1,15 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard - TaskKo')
+@section('title', 'Tasks - TaskKo')
 
 @section('content')
 <div class="fade-in">
-    {{-- Dashboard Header --}}
     <div class="mb-8">
         <h1 class="text-3xl font-black text-charcoal">
-            Dashboard <span class="text-terracotta">.</span>
+            Tasks <span class="text-terracotta">.</span>
         </h1>
-        <p class="text-warm-gray mt-1 font-semibold">Your tasks, your way — let's make it fun!</p>
+        <p class="text-warm-gray mt-1 font-semibold">Organize, prioritize, and crush them with a smile!</p>
     </div>
 
     {{-- Stats Cards --}}
@@ -329,8 +328,3 @@
     });
 </script>
 @endsection
-
-{{-- Share $hasTasks with the layout --}}
-@php
-    $hasTasks = $tasks->count() > 0;
-@endphp
