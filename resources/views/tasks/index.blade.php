@@ -4,133 +4,164 @@
 
 @section('content')
 <div class="fade-in">
+    {{-- Dashboard Header --}}
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p class="text-gray-500 mt-1">Manage your tasks efficiently</p>
+        <h1 class="text-3xl font-black text-charcoal">
+            Dashboard <span class="text-terracotta">.</span>
+        </h1>
+        <p class="text-warm-gray mt-1 font-semibold">Your tasks, your way — let's make it fun!</p>
     </div>
 
+    {{-- Stats Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white rounded-xl shadow-sm p-6 border">
+        {{-- Total Tasks --}}
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-warm-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
             <div class="flex items-center">
-                <div class="p-3 bg-indigo-50 rounded-lg">
-                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="p-3 bg-[#FDF2EC] rounded-xl group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                     </svg>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm text-gray-500">Total Tasks</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['total'] }}</p>
+                    <p class="text-sm text-warm-gray font-semibold">Total Tasks</p>
+                    <p class="text-2xl font-black text-charcoal">{{ $stats['total'] }}</p>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm p-6 border">
+        {{-- Pending --}}
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-warm-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
             <div class="flex items-center">
-                <div class="p-3 bg-yellow-50 rounded-lg">
-                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="p-3 bg-[#FEF6E9] rounded-xl group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm text-gray-500">Pending</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['pending'] }}</p>
+                    <p class="text-sm text-warm-gray font-semibold">Pending</p>
+                    <p class="text-2xl font-black text-charcoal">{{ $stats['pending'] }}</p>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm p-6 border">
+        {{-- In Progress --}}
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-warm-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
             <div class="flex items-center">
-                <div class="p-3 bg-blue-50 rounded-lg">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="p-3 bg-[#FFF0EB] rounded-xl group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-6 h-6 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                     </svg>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm text-gray-500">In Progress</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['in_progress'] }}</p>
+                    <p class="text-sm text-warm-gray font-semibold">In Progress</p>
+                    <p class="text-2xl font-black text-charcoal">{{ $stats['in_progress'] }}</p>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm p-6 border">
+        {{-- Completed --}}
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-warm-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
             <div class="flex items-center">
-                <div class="p-3 bg-green-50 rounded-lg">
-                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="p-3 bg-[#EDF7ED] rounded-xl group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-6 h-6 text-sage-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm text-gray-500">Completed</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['completed'] }}</p>
+                    <p class="text-sm text-warm-gray font-semibold">Completed</p>
+                    <p class="text-2xl font-black text-charcoal">{{ $stats['completed'] }}</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-semibold text-gray-900">All Tasks</h2>
-        <a href="{{ route('tasks.create') }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">+ Add Task</a>
+    {{-- Grouping Tabs --}}
+    @if($tasks->count() > 0)
+    <div class="mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-charcoal">All Tasks</h2>
+            <a href="{{ route('tasks.create') }}" class="inline-flex items-center gap-1 text-terracotta hover:text-terracotta-dark text-sm font-bold transition hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Add Task
+            </a>
+        </div>
+
+        {{-- Group Toggle Buttons --}}
+        <div class="flex gap-2 mb-6 bg-white rounded-xl p-1.5 border border-warm-border shadow-sm w-fit">
+            <button type="button" onclick="setGroupMode('status')" id="btn-group-status" class="group-tab px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 bg-terracotta text-white shadow-sm">
+                By Status
+            </button>
+            <button type="button" onclick="setGroupMode('priority')" id="btn-group-priority" class="group-tab px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 text-warm-gray hover:bg-light-gray">
+                By Priority
+            </button>
+            <button type="button" onclick="setGroupMode('none')" id="btn-group-none" class="group-tab px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 text-warm-gray hover:bg-light-gray">
+                All
+            </button>
+        </div>
     </div>
+    @endif
 
     @if($tasks->count() > 0)
-        <div class="space-y-3">
-            @foreach($tasks as $task)
-                <div class="bg-white rounded-xl shadow-sm border p-5 hover:shadow-md transition fade-in">
-                    <div class="flex items-start justify-between">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2 mb-1">
-                                <h3 class="text-lg font-semibold text-gray-900 truncate">{{ $task->title }}</h3>
-                                @if($task->isOverdue())
-                                    <span class="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-medium rounded-full">Overdue</span>
-                                @endif
-                            </div>
-                            @if($task->description)
-                                <p class="text-gray-500 text-sm mt-1 line-clamp-2">{{ $task->description }}</p>
-                            @endif
-                            <div class="flex items-center gap-3 mt-3">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $task->status_badge_class }}">
-                                    {{ ucfirst(str_replace('_', ' ', $task->status)) }}
-                                </span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $task->priority_badge_class }}">
-                                    {{ ucfirst($task->priority) }}
-                                </span>
-                                @if($task->due_date)
-                                    <span class="text-xs text-gray-400">Due: {{ $task->due_date->format('M d, Y') }}</span>
-                                @endif
-                            </div>
+        {{-- Grouped by Status (default) --}}
+        <div id="group-status" class="group-section space-y-8">
+            @php
+                $statusOrder = ['pending' => 'Pending', 'in_progress' => 'In Progress', 'completed' => 'Completed'];
+                $statusColors = ['pending' => 'text-terracotta', 'in_progress' => 'text-coral', 'completed' => 'text-sage-dark'];
+                $statusBg = ['pending' => 'bg-[#FDF2EC]', 'in_progress' => 'bg-[#FFF0EB]', 'completed' => 'bg-[#EDF7ED]'];
+            @endphp
+            @foreach($statusOrder as $statusKey => $statusLabel)
+                @php
+                    $groupedTasks = $tasks->where('status', $statusKey);
+                @endphp
+                @if($groupedTasks->count() > 0)
+                    <div class="group-block">
+                        <div class="flex items-center gap-3 mb-3 task-group-header task-group-{{ $statusKey }}">
+                            <h3 class="text-lg font-black {{ $statusColors[$statusKey] }}">{{ $statusLabel }}</h3>
+                            <span class="px-2.5 py-0.5 {{ $statusBg[$statusKey] }} {{ $statusColors[$statusKey] }} text-xs font-bold rounded-full">{{ $groupedTasks->count() }}</span>
                         </div>
-                        <div class="flex items-center gap-1 ml-4">
-                            <form action="{{ route('tasks.toggleStatus', $task) }}" method="POST">
-                                @csrf
-                                <button type="submit" class="p-2 text-gray-400 hover:text-indigo-600 transition" title="Toggle Status">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                                    </svg>
-                                </button>
-                            </form>
-                            <a href="{{ route('tasks.show', $task) }}" class="p-2 text-gray-400 hover:text-indigo-600 transition" title="View">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                </svg>
-                            </a>
-                            <a href="{{ route('tasks.edit', $task) }}" class="p-2 text-gray-400 hover:text-yellow-600 transition" title="Edit">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                                </svg>
-                            </a>
-                            <form action="{{ route('tasks.destroy', $task) }}" method="POST" onsubmit="return confirm('Are you sure?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="p-2 text-gray-400 hover:text-red-600 transition" title="Delete">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                    </svg>
-                                </button>
-                            </form>
+                        <div class="space-y-3">
+                            @foreach($groupedTasks as $task)
+                                @include('tasks._task_card', ['task' => $task])
+                            @endforeach
                         </div>
                     </div>
-                </div>
+                @endif
+            @endforeach
+        </div>
+
+        {{-- Grouped by Priority --}}
+        <div id="group-priority" class="group-section hidden space-y-8">
+            @php
+                $priorityOrder = ['high' => 'High Priority', 'medium' => 'Medium Priority', 'low' => 'Low Priority'];
+                $priorityColors = ['high' => 'text-red-600', 'medium' => 'text-terracotta', 'low' => 'text-sage-dark'];
+                $priorityBg = ['high' => 'bg-red-50', 'medium' => 'bg-[#FDF2EC]', 'low' => 'bg-[#EDF7ED]'];
+            @endphp
+            @foreach($priorityOrder as $priorityKey => $priorityLabel)
+                @php
+                    $groupedTasks = $tasks->where('priority', $priorityKey);
+                @endphp
+                @if($groupedTasks->count() > 0)
+                    <div class="group-block">
+                        <div class="flex items-center gap-3 mb-3 task-group-header task-group-{{ $priorityKey }}">
+                            <h3 class="text-lg font-black {{ $priorityColors[$priorityKey] }}">{{ $priorityLabel }}</h3>
+                            <span class="px-2.5 py-0.5 {{ $priorityBg[$priorityKey] }} {{ $priorityColors[$priorityKey] }} text-xs font-bold rounded-full">{{ $groupedTasks->count() }}</span>
+                        </div>
+                        <div class="space-y-3">
+                            @foreach($groupedTasks as $task)
+                                @include('tasks._task_card', ['task' => $task])
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            @endforeach
+        </div>
+
+        {{-- All Tasks (flat list) --}}
+        <div id="group-none" class="group-section hidden space-y-3">
+            @foreach($tasks as $task)
+                @include('tasks._task_card', ['task' => $task])
             @endforeach
         </div>
 
@@ -138,16 +169,168 @@
             {{ $tasks->links() }}
         </div>
     @else
-        <div class="bg-white rounded-xl shadow-sm border p-12 text-center">
-            <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-            </svg>
-            <h3 class="text-lg font-medium text-gray-900 mb-1">No tasks yet</h3>
-            <p class="text-gray-500 mb-4">Get started by creating your first task.</p>
-            <a href="{{ route('tasks.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
-                + Create Task
+        {{-- Empty State --}}
+        <div class="bg-white rounded-2xl shadow-sm border border-warm-border p-12 text-center hover:shadow-lg transition-shadow duration-300">
+            <div class="mb-4 float-animation">
+                <svg class="w-20 h-20 text-warm-border mx-auto" viewBox="0 0 100 100" fill="none">
+                    <rect x="20" y="15" width="60" height="70" rx="8" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M35 15V10C35 7.23858 37.2386 5 40 5H60C62.7614 5 65 7.23858 65 10V15" stroke="currentColor" stroke-width="3"/>
+                    <circle cx="40" cy="35" r="4" fill="currentColor"/>
+                    <circle cx="40" cy="50" r="4" fill="currentColor"/>
+                    <circle cx="40" cy="65" r="4" fill="currentColor"/>
+                    <path d="M52 33L58 39L68 29" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M52 48L58 54L68 44" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M52 63L58 69L68 59" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal mb-1">No tasks yet!</h3>
+            <p class="text-warm-gray mb-6 font-semibold">Let's organize, prioritize, and crush them with a smile.</p>
+            <a href="{{ route('tasks.create') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-terracotta text-white rounded-xl hover:bg-terracotta-dark transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Create your first task
             </a>
         </div>
     @endif
 </div>
+
+<!-- Toggle Status Confirmation Modal -->
+<div class="modal-overlay fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center" id="toggleStatusModal">
+    <div class="modal-content bg-white rounded-2xl shadow-xl border border-warm-border p-6 max-w-sm w-full mx-4">
+        <div class="text-center">
+            <div class="w-14 h-14 rounded-full bg-[#FFF0EB] flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-black text-charcoal mb-2">Change Status?</h3>
+            <p class="text-warm-gray text-sm font-semibold mb-2" id="toggleStatusMessage">Are you sure you want to change the status?</p>
+            <div class="bg-warm-white rounded-xl p-3 border border-warm-border mb-6">
+                <p class="text-xs text-warm-gray font-semibold">Current Status</p>
+                <p class="text-sm font-bold text-charcoal" id="currentStatusDisplay">—</p>
+            </div>
+            <div class="flex gap-3 justify-center">
+                <button onclick="hideToggleStatusConfirm()" class="px-5 py-2.5 text-sm font-bold text-warm-gray bg-light-gray hover:bg-[#ebe5de] rounded-xl transition">
+                    Cancel
+                </button>
+                <button onclick="submitToggleStatus()" class="px-5 py-2.5 text-sm font-bold text-white bg-coral hover:bg-[#d96b54] rounded-xl transition shadow-sm hover:shadow-md">
+                    Yes, Change It
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center" id="deleteModal">
+    <div class="modal-content bg-white rounded-2xl shadow-xl border border-warm-border p-6 max-w-sm w-full mx-4">
+        <div class="text-center">
+            <div class="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-black text-charcoal mb-2">Delete Task?</h3>
+            <p class="text-warm-gray text-sm font-semibold mb-2">This action cannot be undone.</p>
+            <div class="bg-red-50 rounded-xl p-3 border border-red-100 mb-6">
+                <p class="text-xs text-red-600 font-semibold">Task to delete:</p>
+                <p class="text-sm font-bold text-red-700 truncate" id="deleteTaskTitle">—</p>
+            </div>
+            <div class="flex gap-3 justify-center">
+                <button onclick="hideDeleteConfirm()" class="px-5 py-2.5 text-sm font-bold text-warm-gray bg-light-gray hover:bg-[#ebe5de] rounded-xl transition">
+                    Cancel
+                </button>
+                <button onclick="submitDeleteForm()" class="px-5 py-2.5 text-sm font-bold text-white bg-red-500 hover:bg-red-600 rounded-xl transition shadow-sm hover:shadow-md">
+                    Yes, Delete It
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentToggleFormId = null;
+    let currentDeleteFormId = null;
+
+    // Grouping toggle
+    function setGroupMode(mode) {
+        // Hide all sections
+        document.querySelectorAll('.group-section').forEach(el => el.classList.add('hidden'));
+        // Show selected
+        document.getElementById('group-' + mode).classList.remove('hidden');
+
+        // Update button styles
+        document.querySelectorAll('.group-tab').forEach(btn => {
+            btn.classList.remove('bg-terracotta', 'text-white', 'shadow-sm');
+            btn.classList.add('text-warm-gray', 'hover:bg-light-gray');
+        });
+        const activeBtn = document.getElementById('btn-group-' + mode);
+        activeBtn.classList.remove('text-warm-gray', 'hover:bg-light-gray');
+        activeBtn.classList.add('bg-terracotta', 'text-white', 'shadow-sm');
+
+        // Save preference
+        localStorage.setItem('taskko_group_mode', mode);
+    }
+
+    // Restore saved grouping preference
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedMode = localStorage.getItem('taskko_group_mode') || 'status';
+        setGroupMode(savedMode);
+    });
+
+    // Toggle Status
+    function confirmToggleStatus(taskId, currentStatus, taskTitle) {
+        currentToggleFormId = 'toggle-form-' + taskId;
+        document.getElementById('currentStatusDisplay').textContent = currentStatus.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+        document.getElementById('toggleStatusMessage').textContent = 'Change status for "' + taskTitle + '"?';
+        document.getElementById('toggleStatusModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideToggleStatusConfirm() {
+        document.getElementById('toggleStatusModal').classList.remove('active');
+        document.body.style.overflow = '';
+        currentToggleFormId = null;
+    }
+
+    function submitToggleStatus() {
+        if (currentToggleFormId) {
+            document.getElementById(currentToggleFormId).submit();
+        }
+    }
+
+    document.getElementById('toggleStatusModal').addEventListener('click', function(e) {
+        if (e.target === this) hideToggleStatusConfirm();
+    });
+
+    // Delete
+    function confirmDeleteTask(taskId, taskTitle) {
+        currentDeleteFormId = 'delete-form-' + taskId;
+        document.getElementById('deleteTaskTitle').textContent = taskTitle;
+        document.getElementById('deleteModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideDeleteConfirm() {
+        document.getElementById('deleteModal').classList.remove('active');
+        document.body.style.overflow = '';
+        currentDeleteFormId = null;
+    }
+
+    function submitDeleteForm() {
+        if (currentDeleteFormId) {
+            document.getElementById(currentDeleteFormId).submit();
+        }
+    }
+
+    document.getElementById('deleteModal').addEventListener('click', function(e) {
+        if (e.target === this) hideDeleteConfirm();
+    });
+</script>
 @endsection
+
+{{-- Share $hasTasks with the layout --}}
+@php
+    $hasTasks = $tasks->count() > 0;
+@endphp

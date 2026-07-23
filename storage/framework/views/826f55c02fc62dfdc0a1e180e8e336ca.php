@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('title', 'Verify Email - TaskKo'); ?>
 
 <?php $__env->startSection('content'); ?>

@@ -4,60 +4,459 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'TaskKo')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF6F0',
+                        peach: '#fddcb5',
+                        'peach-dark': '#f5c08a',
+                        terracotta: '#D97757',
+                        'terracotta-dark': '#C25E3E',
+                        coral: '#e8836a',
+                        sage: '#8fb996',
+                        'sage-dark': '#6DA376',
+                        'sage-light': '#d4edda',
+                        charcoal: '#2d2a26',
+                        'warm-gray': '#6b6560',
+                        'light-gray': '#f5f0eb',
+                        blush: '#fce4e0',
+                        'warm-white': '#FFFCF8',
+                        'warm-border': '#F0E6DD',
+                    },
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                        caveat: ['Caveat', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        .fade-in { animation: fadeIn 0.3s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        body {
+            font-family: 'Nunito', -apple-system, sans-serif;
+            min-height: 100vh;
+            background: #FDF6F0;
+            color: #2d2a26;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatIllust {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .float-animation {
+            animation: floatIllust 4s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .spin-slow {
+            animation: spin 12s linear infinite;
+        }
+
+        .spin-slower {
+            animation: spin 15s linear infinite reverse;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        /* Profile dropdown - FIXED z-index */
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-dropdown .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.96);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .profile-dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Modal overlay - HIGHEST z-index */
+        .modal-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-content {
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Toast notification */
+        .toast-notification {
+            animation: toastSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translateX(100px) scale(0.9); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        /* Decorative corner elements - ALL STARS */
+        .corner-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Star shape using clip-path */
+        .star-shape {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FDF6F0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #F0E6DD;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97757;
+        }
+
+        /* Grouped task sections */
+        .task-group-header {
+            position: relative;
+            padding-left: 16px;
+        }
+        .task-group-header::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            border-radius: 4px;
+        }
+        .task-group-pending::before { background: #D97757; }
+        .task-group-in_progress::before { background: #e8836a; }
+        .task-group-completed::before { background: #8fb996; }
+        .task-group-high::before { background: #dc2626; }
+        .task-group-medium::before { background: #D97757; }
+        .task-group-low::before { background: #8fb996; }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="font-nunito">
     @auth
-    @if(!Auth::user()->email_verified_at)
-    <div class="bg-yellow-50 border-b border-yellow-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between">
-            <span class="text-sm text-yellow-700">Your email is not verified yet. Please verify to secure your account.</span>
-            <a href="{{ route('verify.dashboard') }}" class="text-sm font-medium text-yellow-800 hover:text-yellow-900 underline">Verify Email</a>
+    @if(!Auth::user()->hasVerifiedEmail())
+    <div class="bg-[#FEF6E9] border-b border-[#F5DEB3] relative z-[60]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+            <span class="text-sm text-[#B8860B] flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                Your email is not verified yet. Please verify to secure your account.
+            </span>
+            <a href="{{ route('verify.dashboard') }}" class="text-sm font-semibold text-terracotta hover:text-terracotta-dark underline underline-offset-2 transition">Verify Email</a>
         </div>
     </div>
     @endif
-    <nav class="bg-white shadow-sm border-b">
+
+    <nav class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-warm-border relative z-[70]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <a href="{{ route('tasks.index') }}" class="flex items-center space-x-2">
-                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                    </svg>
-                    <span class="text-xl font-bold text-gray-900">TaskKo</span>
+                <a href="{{ route('tasks.index') }}" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-[#FDF2EC] flex items-center justify-center float-animation overflow-hidden border border-[#F0E6DD]">
+                        <img src="{{ asset('images/logo.png') }}" alt="TaskKo" class="w-7 h-7 object-contain">
+                    </div>
+                    <span class="text-xl font-black text-charcoal tracking-tight">TaskKo</span>
                 </a>
-                <div class="flex items-center space-x-4">
-                    <a href="{{ route('tasks.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
-                        + New Task
-                    </a>
-                    <span class="text-sm text-gray-600">{{ Auth::user()->username }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-gray-500 hover:text-gray-700 text-sm font-medium">Logout</button>
-                    </form>
+                <div class="flex items-center space-x-3">
+                    @if(isset($hasTasks) && $hasTasks)
+                        <a href="{{ route('tasks.create') }}" class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracotta-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            New Task
+                        </a>
+                    @endif
+                    <div class="flex items-center gap-2 pl-3 @if(isset($hasTasks) && $hasTasks) border-l border-warm-border @endif">
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <button type="button" onclick="toggleProfileDropdown()" class="flex items-center gap-2 bg-[#FDF2EC] hover:bg-[#FBE5D8] px-3 py-2 rounded-xl transition cursor-pointer select-none">
+                                <div class="w-8 h-8 rounded-full bg-terracotta flex items-center justify-center text-white text-sm font-black">
+                                    {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
+                                </div>
+                                <span class="text-sm font-bold text-terracotta">{{ Auth::user()->username }}</span>
+                                <svg id="dropdownChevron" class="w-4 h-4 text-terracotta transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="dropdown-menu w-48 bg-white rounded-xl shadow-lg border border-warm-border py-2 z-[80]">
+                                <div class="px-4 py-2 border-b border-warm-border mb-1">
+                                    <p class="text-xs text-warm-gray font-semibold">Signed in as</p>
+                                    <p class="text-sm font-bold text-charcoal truncate">{{ Auth::user()->username }}</p>
+                                </div>
+                                <button type="button" onclick="showLogoutConfirm()" class="w-full text-left px-4 py-2.5 text-sm font-bold text-red-500 hover:bg-red-50 transition flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                    </svg>
+                                    Log Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </nav>
     @endauth
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Logout Confirmation Modal -->
+    <div class="modal-overlay fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center" id="logoutModal">
+        <div class="modal-content bg-white rounded-2xl shadow-xl border border-warm-border p-6 max-w-sm w-full mx-4">
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-black text-charcoal mb-2">Log Out?</h3>
+                <p class="text-warm-gray text-sm font-semibold mb-6">Are you sure you want to log out of your account?</p>
+                <div class="flex gap-3 justify-center">
+                    <button onclick="hideLogoutConfirm()" class="px-5 py-2.5 text-sm font-bold text-warm-gray bg-light-gray hover:bg-[#ebe5de] rounded-xl transition">
+                        Cancel
+                    </button>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="px-5 py-2.5 text-sm font-bold text-white bg-red-500 hover:bg-red-600 rounded-xl transition shadow-sm hover:shadow-md">
+                            Yes, Log Out
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Change Toast Container -->
+    <div id="toastContainer" class="fixed top-24 right-4 z-[90] space-y-3 pointer-events-none"></div>
+
+    <!-- Decorative floating stars - ALL CONSISTENT STAR SHAPE -->
+    <!-- Top-right cluster -->
+    <div class="corner-decoration" style="top: 90px; right: 50px;">
+        <div class="spin-slow star-shape" style="width: 22px; height: 22px; background: #D97757; opacity: 0.8;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 160px; right: 25px;">
+        <div class="spin-slower star-shape" style="width: 16px; height: 16px; background: #fddcb5; opacity: 0.9;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 50px; right: 110px;">
+        <div class="spin-slow star-shape" style="width: 12px; height: 12px; background: #e8836a; opacity: 0.75; animation-duration: 20s;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 130px; right: 90px;">
+        <div class="spin-slower star-shape" style="width: 8px; height: 8px; background: #D97757; opacity: 0.85; animation-duration: 10s;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 70px; right: 160px;">
+        <div class="spin-slow star-shape" style="width: 14px; height: 14px; background: #c45a3f; opacity: 0.7; animation-duration: 16s;"></div>
+    </div>
+
+    <!-- Bottom-left cluster -->
+    <div class="corner-decoration" style="bottom: 70px; left: 40px;">
+        <div class="spin-slower star-shape" style="width: 20px; height: 20px; background: #8fb996; opacity: 0.85;"></div>
+    </div>
+    <div class="corner-decoration" style="bottom: 140px; left: 15px;">
+        <div class="spin-slow star-shape" style="width: 14px; height: 14px; background: #fddcb5; opacity: 0.8; animation-duration: 18s;"></div>
+    </div>
+    <div class="corner-decoration" style="bottom: 30px; left: 90px;">
+        <div class="spin-slower star-shape" style="width: 18px; height: 18px; background: #D97757; opacity: 0.75; animation-duration: 25s;"></div>
+    </div>
+    <div class="corner-decoration" style="bottom: 100px; left: 70px;">
+        <div class="spin-slow star-shape" style="width: 10px; height: 10px; background: #8fb996; opacity: 0.9; animation-duration: 14s;"></div>
+    </div>
+    <div class="corner-decoration" style="bottom: 180px; left: 45px;">
+        <div class="spin-slower star-shape" style="width: 6px; height: 6px; background: #e8836a; opacity: 0.85; animation-duration: 12s;"></div>
+    </div>
+
+    <!-- Edge floaters -->
+    <div class="corner-decoration" style="top: 45%; right: 12px;">
+        <div class="spin-slow star-shape" style="width: 10px; height: 10px; background: #e8836a; opacity: 0.8; animation-duration: 15s;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 60%; right: 25px;">
+        <div class="spin-slower star-shape" style="width: 7px; height: 7px; background: #fddcb5; opacity: 0.85; animation-duration: 11s;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 35%; left: 8px;">
+        <div class="spin-slow star-shape" style="width: 12px; height: 12px; background: #8fb996; opacity: 0.75; animation-duration: 22s;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 55%; left: 18px;">
+        <div class="spin-slower star-shape" style="width: 9px; height: 9px; background: #D97757; opacity: 0.8; animation-duration: 17s;"></div>
+    </div>
+    <div class="corner-decoration" style="top: 25%; left: 25px;">
+        <div class="spin-slow star-shape" style="width: 6px; height: 6px; background: #c45a3f; opacity: 0.7; animation-duration: 13s;"></div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         @if(session('success'))
-            <div class="mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg fade-in">
-                {{ session('success') }}
+            <div class="mb-6 p-4 bg-[#EDF7ED] border border-[#C8E6C9] text-[#2E7D32] rounded-xl fade-in flex items-center gap-2">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="text-sm font-bold">{{ session('success') }}</span>
             </div>
         @endif
 
         @if(session('warning'))
-            <div class="mb-6 p-4 bg-yellow-50 border border-yellow-200 text-yellow-700 rounded-lg fade-in">
-                {{ session('warning') }}
+            <div class="mb-6 p-4 bg-[#FEF6E9] border border-[#F5DEB3] text-[#B8860B] rounded-xl fade-in flex items-center gap-2">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <span class="text-sm font-bold">{{ session('warning') }}</span>
+            </div>
+        @endif
+
+        @if(session('status_changed'))
+            <div class="mb-6 p-4 bg-[#E8F5E9] border border-[#A5D6A7] text-[#1B5E20] rounded-xl fade-in flex items-center gap-2">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span class="text-sm font-bold">{{ session('status_changed') }}</span>
             </div>
         @endif
 
         @yield('content')
     </main>
+
+    <script>
+        // Profile Dropdown
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            const chevron = document.getElementById('dropdownChevron');
+            dropdown.classList.toggle('active');
+            chevron.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('profileDropdown');
+            const chevron = document.getElementById('dropdownChevron');
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // Logout Modal
+        function showLogoutConfirm() {
+            document.getElementById('logoutModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideLogoutConfirm() {
+            document.getElementById('logoutModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+            if (e.target === this) hideLogoutConfirm();
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            const colors = {
+                success: 'bg-[#EDF7ED] border-[#C8E6C9] text-[#2E7D32]',
+                warning: 'bg-[#FEF6E9] border-[#F5DEB3] text-[#B8860B]',
+                info: 'bg-[#E3F2FD] border-[#90CAF9] text-[#1565C0]',
+                status: 'bg-[#E8F5E9] border-[#A5D6A7] text-[#1B5E20]'
+            };
+
+            const icons = {
+                success: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+                warning: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
+                info: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+                status: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>'
+            };
+
+            toast.className = `toast-notification pointer-events-auto flex items-center gap-3 px-5 py-4 rounded-xl border shadow-lg max-w-sm ${colors[type] || colors.success}`;
+            toast.innerHTML = `
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[type] || icons.success}</svg>
+                <span class="text-sm font-bold">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px) scale(0.9)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Form confirmation helper
+        function confirmAction(message, formElement) {
+            if (confirm(message)) {
+                formElement.submit();
+                return true;
+            }
+            return false;
+        }
+    </script>
 </body>
 </html>
